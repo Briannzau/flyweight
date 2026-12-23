@@ -103,7 +103,8 @@ You only need `skills/`. The rest is packaging, because each agent looks for its
 |---|---|
 | `skills/` | Every agent. The nine skills, the same for all of them |
 | `plugin.json` | Agents that support the open [Agent Plugins](https://github.com/agentplugins/agent-plugins-spec) standard |
-| `.claude-plugin/` | Claude Code, which only looks under this name. Codex and Copilot also read its plugin list |
+| `marketplace.json`, `.agents/plugins/` | The plugin list, where Copilot and Codex look for it |
+| `.claude-plugin/` | Claude Code, whose marketplace install only looks under this name |
 | `gemini-extension.json` | Gemini CLI |
 | `core/`, `hooks/` | The session-start reminder and the hook that prints it |
 
