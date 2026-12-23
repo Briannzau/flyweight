@@ -2,7 +2,54 @@
 
 **Skills that keep your AI agent light on their feet.**
 
-Nine skills that make your agent cheaper to run and better at the work, in plain Markdown you can read in five minutes. They use the open Agent Skills format, which Claude, ChatGPT, Codex, Gemini CLI, Cursor, Copilot, OpenCode and dozens of other agents read. What we tested in which agent is [listed below](#tested). No scripts, no links, no dependencies, and a check on every change that keeps it that way.
+Nine skills that make your agent cheaper to run and better at the work. Each one is a plain Markdown file you can read in a few minutes. No scripts, no accounts, no dependencies, and nothing to configure.
+
+They work with Claude Code, Codex, GitHub Copilot, Gemini CLI, Cursor, OpenCode and any other agent that reads the open Agent Skills format. In any other AI chat, paste one in.
+
+## Install
+
+Find your agent and run its lines in a terminal.
+
+**Claude Code**
+```
+claude plugin marketplace add Briannzau/flyweight
+claude plugin install flyweight@briannzau
+```
+
+**Codex**
+```
+codex plugin marketplace add Briannzau/flyweight
+codex plugin add flyweight@briannzau
+```
+
+**GitHub Copilot CLI**
+```
+copilot plugin marketplace add Briannzau/flyweight
+copilot plugin install flyweight@briannzau
+```
+
+**Gemini CLI**
+```
+gemini extensions install https://github.com/Briannzau/flyweight
+```
+
+**Cursor, OpenCode and most others**: copy the skills into the shared folder these agents read.
+```
+git clone https://github.com/Briannzau/flyweight
+mkdir -p ~/.agents/skills && cp -r flyweight/skills/* ~/.agents/skills/
+```
+
+**Chat apps**: in the Claude app, upload a skill folder in your skills settings. In ChatGPT, use Plugins > Skills if your plan has it. Anywhere else, open a `SKILL.md`, copy it, and paste it above your request.
+
+## Try it
+
+Start a new session and ask for something normal:
+
+- "Is this change ready to ship?" uses **verify**
+- "Is this plugin safe to install?" uses **skill-audit**
+- "Make this dashboard look less AI-generated" uses **dashboard-polish**
+
+If a skill doesn't kick in, name it: "use the verify skill". To make them automatic, see [Turn them on by default](#turn-them-on-by-default).
 
 ## Efficient: spend less
 
@@ -31,35 +78,16 @@ Public skill registries have a malware problem: a 2026 scan of almost 4,000 skil
 
 - Every skill is a single Markdown file. Nothing to execute.
 - Skills contain no links, so nothing is fetched at runtime.
-- The only hook, in the Claude Code plugin, prints a reminder file. Delete it if you like.
+- The only hook prints [a short reminder file](core/always-on.md) when a session starts. Delete it if you like.
 - [tools/audit_skills.py](tools/audit_skills.py) runs on every pull request and fails on scripts, links, unsafe hooks, hidden Unicode, encoded blobs and known attack phrases.
 
 Details in [SECURITY.md](SECURITY.md). To check someone else's skill, use [skill-audit](skills/skill-audit/SKILL.md).
-
-## Install
-
-Pick the row that fits your agent. The skill files are identical everywhere.
-
-| Agent | How |
-|---|---|
-| Codex, Gemini CLI, OpenCode, Cursor, Copilot and most others | Copy the folders inside `skills/` into `~/.agents/skills/` (every project) or `.agents/skills/` (one repo) |
-| Claude Code | `/plugin marketplace add Briannzau/flyweight` then `/plugin install flyweight@briannzau`, or copy the folders into `~/.claude/skills/` |
-| Claude app | Upload a skill folder in your skills settings |
-| ChatGPT | Add the skill from Plugins > Skills, if your plan has it. The Free account we tested doesn't |
-| Any other chat | Paste a `SKILL.md` above your request |
-
-```
-git clone https://github.com/Briannzau/flyweight
-mkdir -p ~/.agents/skills && cp -r flyweight/skills/* ~/.agents/skills/
-```
-
-Prefer an installer? `npx skills add Briannzau/flyweight` finds your agents and does the copying. It is a separate project by Vercel and sends usage data unless you set `DISABLE_TELEMETRY=1`.
 
 ## Turn them on by default
 
 Skills often sit unused because nothing tells the agent to reach for them. [JetBrains tested one popular skill](https://blog.jetbrains.com/ai/2026/07/ponytail-skill-claude-tested) and it never turned itself on in 10 sessions without a hook. Some agents show the model only skill names, not what they are for. So add a standing instruction once:
 
-- **Coding agents:** paste [core/always-on.md](core/always-on.md) into your `AGENTS.md`, `CLAUDE.md` or `GEMINI.md`. The Claude Code plugin does this for you with a hook that prints that file at session start, and nothing else.
+- **Coding agents:** the Claude Code and Gemini CLI installs load [core/always-on.md](core/always-on.md) for you. Codex may ask you to trust the hook that prints it. Anywhere else, paste that file into your `AGENTS.md` or your agent's own instructions file.
 - **Chat apps:** put this line in your custom instructions: "Use lean and operator on every task, verify before saying done, and codebase-map plus ship-loop on coding tasks."
 
 ## Before you use them
@@ -67,24 +95,35 @@ Skills often sit unused because nothing tells the agent to reach for them. [JetB
 - **operator** and **ship-loop** lean toward acting. The agent takes reversible steps without asking, but it merges and changes databases on its own only if you have told it that it may.
 - Nothing personal is in here. The skills read your context at runtime from whatever you have: project memory, an instructions file, or a context server over MCP.
 
+## What the folders are for
+
+You only need `skills/`. The rest is packaging, because each agent looks for its own file:
+
+| File | Who reads it |
+|---|---|
+| `skills/` | Every agent. The nine skills, the same for all of them |
+| `plugin.json` | Agents that support the open [Agent Plugins](https://github.com/agentplugins/agent-plugins-spec) standard |
+| `.claude-plugin/` | Claude Code, which only looks under this name. Codex and Copilot also read its plugin list |
+| `gemini-extension.json` | Gemini CLI |
+| `core/`, `hooks/` | The session-start reminder and the hook that prints it |
+
 ## Tested
 
 | Agent | What was checked | Result |
 |---|---|---|
 | Claude app | Full tasks in fresh chats, before the wording was made vendor-neutral | dashboard-polish, scout and skill-audit loaded on their own. verify and lean needed the standing instruction, and lean still sat out a tiny request |
 | ChatGPT (Free plan) | verify and skill-audit pasted into a chat | Followed both. Installing wasn't possible on this plan |
-| Codex, Gemini CLI, OpenCode | Install and discovery | All nine skills found. No full tasks run yet |
-| Claude Code | Plugin install | All nine skills found |
+| Claude Code, Codex, GitHub Copilot CLI, Gemini CLI | The install lines above | All nine skills installed and listed. No full tasks run in Codex, Copilot or Gemini CLI yet |
+| OpenCode | Copied folders | All nine skills found. No full tasks run yet |
 
-Cursor, Copilot and others read the same folder but were not tested here.
+Cursor and others read the same folder but were not tested here.
 
 Each skill has fixed checks in [evals/EVALS.md](evals/EVALS.md), and the latest run, including what failed and what hasn't been tested yet, is in [evals/RESULTS.md](evals/RESULTS.md). Rerun them when you change a skill.
 
 ## Make them better
 
 - [LEARNINGS.md](LEARNINGS.md): lessons from real tasks. One that shows up twice gets promoted into its skill.
-- [IDEAS.md](IDEAS.md): ideas not built yet.
-- [docs/ROADMAP.md](docs/ROADMAP.md): what comes next.
+- [docs/ROADMAP.md](docs/ROADMAP.md): what comes next, and ideas not built yet.
 
 Issues and pull requests are welcome. Keep skills generic, short, free of personal data and free of vendor names, bump the `version:` line when you change one, and make sure `python3 tools/audit_skills.py` and `claude plugin validate .` pass.
 

@@ -8,7 +8,7 @@ This repo is built to keep all of that out, and a check looks for it on every ch
 
 - **Skills are plain Markdown.** Each skill folder holds one `SKILL.md` and nothing else. No scripts, no binaries, no dependencies.
 - **Skills contain no links.** Nothing is fetched at runtime, so what you read is exactly what runs.
-- **One optional hook, only in the Claude Code plugin, and it only prints a file.** `hooks/hooks.json` runs `cat` on [core/always-on.md](core/always-on.md) when a session starts. You can delete it and the skills still work.
+- **One optional hook, and it only prints a file.** `hooks/session-start.json` runs `cat` on [core/always-on.md](core/always-on.md) when a session starts. You can delete it and the skills still work.
 - **No network calls, no telemetry, no keys.**
 
 ## How it is enforced
@@ -33,4 +33,4 @@ To check anyone else's skill before installing it, use the [skill-audit](skills/
 
 ## Reporting a problem
 
-Open an issue. For anything sensitive, [message Brian on LinkedIn](https://www.linkedin.com/in/briannzau) instead of posting it publicly.
+Open an issue. For anything sensitive, [message the maintainer on LinkedIn](https://www.linkedin.com/in/briannzau) instead of posting it publicly.

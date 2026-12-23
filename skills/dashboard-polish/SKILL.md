@@ -5,7 +5,7 @@ description: Unslop and motion pass for dashboards and app UI. Use when building
 
 # Dashboard polish
 
-version: 1.1 (2026-12-23). Inspired by a dashboard "unslop" walkthrough and the Transitions.dev motion skill.
+version: 1.2 (2026-12-23). Inspired by a dashboard "unslop" walkthrough and the Transitions.dev motion skill.
 
 Two passes: Unslop (look and structure), then Motion. Look at the current screen first (light and dark, desktop and ~390px phone), fix, look again and compare. Share before/after images only if asked.
 
@@ -27,9 +27,9 @@ Layout and spacing
 - Navigation high: top bar or left rail, reachable without scrolling. Title and period/filter controls share one header row.
 
 Grouping
-- Related tiles sit in one labeled section (for example Overview, Cards, Spending). No orphan tiles.
+- Related tiles sit in one labeled section (for example Overview, Revenue, Customers). No orphan tiles.
 - KPI strip: at most ~6, each with value, change vs prior period, and the period.
-- Lists sorted by what matters (amount, due date), not insertion order.
+- Lists sorted by what matters (size, urgency, date), not insertion order.
 
 Charts
 - Each chart answers one question. The title states the answer or the question ("Spending down 12% vs Nov").
@@ -39,7 +39,7 @@ Charts
 - Every widget has empty, loading and error states.
 
 Identity and detail
-- Real logos for merchants, banks and cards at one size; overlap-stack them when showing several; initials as fallback.
+- Real logos for companies and products at one size; overlap-stack them when showing several; initials as fallback.
 - Categories have a fixed icon and color everywhere.
 - Numbers: tabular figures, right-aligned in tables, one currency format, no false precision.
 

@@ -5,7 +5,7 @@ description: Turn a shared tool, post or repo, or a "what's out there" question,
 
 # Scout
 
-version: 1.1 (2026-12-23)
+version: 1.2 (2026-12-23)
 
 Find what has already been built, check it, keep the idea, and build our own version that fits the user's systems.
 
@@ -30,12 +30,12 @@ Always skip: token routers that send code through unknown providers, abliterated
 ## 4. Widen to the landscape (the 40,000 ft view)
 - For each concept, find 2 or 3 alternatives and the current best practice.
 - Ask whether it is a lasting idea or a fad, and name the lasting idea underneath.
-- Map each concept onto what the user already runs (apps, context engine, design kit, workflows). Call out gaps nothing covers yet.
+- Map each concept onto what the user already runs (apps, tools, data, workflows). Call out gaps nothing covers yet.
 
 ## 5. Decide and build
 - Rank by impact on their goals times fit with their stack, divided by cost and risk. Take the top 3.
-- Build owned versions: a skill in the skills repo, a feature in their app, or a rule in their profile. Credit the inspiration in the README. Copy code only when the license allows and it is worth it.
-- Everything else goes in `IDEAS.md` (date, idea, source, why later).
+- Build owned versions: a skill of their own, a feature in their app, or a rule in their agent instructions file. Credit the inspiration. Copy code only when the license allows and it is worth it.
+- Everything else goes in the user's notes or backlog, if they keep one (date, idea, source, why later). Otherwise list it in the report.
 
 ## 6. Report
 - One short list grouped by bucket and source, one line per item, with the decision.
