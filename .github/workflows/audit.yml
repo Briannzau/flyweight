@@ -1,0 +1,14 @@
+name: audit
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Safety check (no scripts in skills, no links, one safe hook, no hidden text)
+        run: python3 tools/audit_skills.py
