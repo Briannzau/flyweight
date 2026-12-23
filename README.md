@@ -1,6 +1,6 @@
 # flyweight
 
-**Skills that keep your AI agent light on its feet.**
+**Skills that keep your AI agent light on their feet.**
 
 Nine skills that make your agent cheaper to run and better at the work, in plain Markdown you can read in five minutes. They use the open Agent Skills format, which Claude, ChatGPT, Codex, Gemini CLI, Cursor, Copilot, OpenCode and dozens of other agents read. What we tested in which agent is [listed below](#tested). No scripts, no links, no dependencies, and a check on every change that keeps it that way.
 
