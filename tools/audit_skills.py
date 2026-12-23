@@ -37,6 +37,10 @@ VENDOR_NAMES = re.compile(r"\b(Claude|Anthropic|Opus|Sonnet|Haiku|ChatGPT|OpenAI
 # The only hook this plugin is allowed to have: print a file that ships with it.
 SAFE_HOOK = re.compile(r'^cat "\$\{CLAUDE_PLUGIN_ROOT\}/[\w./-]+"$')
 
+# Each agent looks for its own manifest. They all describe the same skills.
+MANIFESTS = ("plugin.json", ".claude-plugin/plugin.json", "gemini-extension.json")
+HOOKS_PATH = "./hooks/session-start.json"
+
 findings = []
 
 
@@ -110,16 +114,41 @@ def check_skills():
 
 
 def check_hooks():
-    hooks_file = ROOT / "hooks" / "hooks.json"
-    if not hooks_file.exists():
-        return
-    data = json.loads(hooks_file.read_text())
-    for event, groups in data.get("hooks", {}).items():
-        for group in groups:
-            for hook in group.get("hooks", []):
-                command = hook.get("command", "")
-                if event != "SessionStart" or not SAFE_HOOK.match(command):
-                    report(hooks_file, 0, f"hook not allowed: {event} -> {command}")
+    # hooks.json at the root is where the open plugin standard looks; hooks/ is ours.
+    for hooks_file in [ROOT / "hooks.json", *sorted((ROOT / "hooks").glob("*.json"))]:
+        if not hooks_file.exists():
+            continue
+        data = json.loads(hooks_file.read_text())
+        for event, groups in data.get("hooks", {}).items():
+            for group in groups:
+                for hook in group.get("hooks") or [group]:
+                    command = hook.get("command", "")
+                    if event != "SessionStart" or hook.get("args") or not SAFE_HOOK.match(command):
+                        report(hooks_file, 0, f"hook not allowed: {event} -> {command}")
+
+
+def check_manifests():
+    versions = {}
+    for rel in MANIFESTS:
+        path = ROOT / rel
+        if not path.exists():
+            report(path, 0, "missing plugin manifest")
+            continue
+        data = json.loads(path.read_text())
+        versions[rel] = data.get("version")
+        openai = data.get("extensions", {}).get("com.openai", {})
+        for hooks in (data.get("hooks"), openai.get("hooks")):
+            if hooks not in (None, HOOKS_PATH):
+                report(path, 0, f"hooks must point at {HOOKS_PATH}")
+        for block in (data, openai):
+            for key in ("mcpServers", "apps", "commands", "agents", "lspServers"):
+                if key in block:
+                    report(path, 0, f"'{key}' is not allowed; this pack ships skills only")
+    if len(set(versions.values())) > 1:
+        report(ROOT / "plugin.json", 0, f"manifest versions differ: {versions}")
+    for name in ("mcp.json", ".mcp.json"):
+        if (ROOT / name).exists():
+            report(ROOT / name, 0, "this pack ships no MCP servers")
 
 
 def main():
@@ -128,6 +157,7 @@ def main():
             check_file(path)
     check_skills()
     check_hooks()
+    check_manifests()
     if findings:
         print("Audit found problems:")
         print("\n".join(findings))

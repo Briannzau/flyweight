@@ -4,7 +4,7 @@ Reusable lessons from real tasks. Format: date | skill | lesson | evidence. A le
 
 - 2026-12-20 | all | A SKILL.md alone rarely self-activates; a session-start hook or a preferences line is what makes skills get used. | JetBrains Ponytail test (0 self-activations in 10 sessions without the hook)
 - 2026-12-20 | scout | Creator numbers overstate. Ponytail advertised -54% code; an independent 80-task benchmark measured about -15% code and -10% cost, quality unchanged. | blog.jetbrains.com/ai/2026/07/ponytail-skill-claude-tested
-- 2026-12-20 | operator | Personal skills should stay generic and pull the person's context in at runtime, so they can be shared safely. | Design decision for this repo
+- 2026-12-20 | operator | Skills should stay generic and pull the person's context in at runtime, so they can be shared safely. | Design decision for this repo
 - 2026-12-20 | ship-loop | Run `claude plugin validate .` before shipping a plugin. Plugin names starting with "claude-" are reserved; the directory also wants a LICENSE and a 512px+ icon. | Validator output on this repo
 - 2026-12-23 | skill-audit | Most public skill risk is scripts, runtime fetches and hidden text, not the Markdown itself. A plain-Markdown, no-links rule removes whole classes of attack, and a CI check keeps it true. | Snyk scan of ~4,000 public skills
 - 2026-12-23 | all | Codex 0.180 lists skills by name only, without descriptions, so the description cannot trigger them. The always-on lines in AGENTS.md carry that job. | `codex debug prompt-input`
