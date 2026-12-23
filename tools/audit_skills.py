@@ -40,6 +40,8 @@ SAFE_HOOK = re.compile(r'^cat "\$\{CLAUDE_PLUGIN_ROOT\}/[\w./-]+"$')
 # Each agent looks for its own manifest. They all describe the same skills.
 MANIFESTS = ("plugin.json", ".claude-plugin/plugin.json", "gemini-extension.json")
 HOOKS_PATH = "./hooks/session-start.json"
+# The plugin list, in the places different agents look for it.
+PLUGIN_LISTS = ("marketplace.json", ".agents/plugins/marketplace.json", ".claude-plugin/marketplace.json")
 
 findings = []
 
@@ -146,6 +148,18 @@ def check_manifests():
                     report(path, 0, f"'{key}' is not allowed; this pack ships skills only")
     if len(set(versions.values())) > 1:
         report(ROOT / "plugin.json", 0, f"manifest versions differ: {versions}")
+    listed = {}
+    for rel in PLUGIN_LISTS:
+        path = ROOT / rel
+        if not path.exists():
+            report(path, 0, "missing plugin list")
+            continue
+        data = json.loads(path.read_text())
+        listed[rel] = (data.get("name"), [(p.get("name"), p.get("source")) for p in data.get("plugins", [])])
+        if any(p.get("source") != "./" for p in data.get("plugins", [])):
+            report(path, 0, "the plugin list may only point at this repo")
+    if len({repr(v) for v in listed.values()}) > 1:
+        report(ROOT / "marketplace.json", 0, "plugin lists differ")
     for name in ("mcp.json", ".mcp.json"):
         if (ROOT / name).exists():
             report(ROOT / name, 0, "this pack ships no MCP servers")

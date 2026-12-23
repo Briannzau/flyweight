@@ -13,6 +13,6 @@
 Have one? Open an issue.
 
 ## How updates flow
-1. Change the skill through a pull request, bump its `version:` line, and bump the version in all three manifests.
+1. Change the skill through a pull request, bump its `version:` line, and bump the version in all three manifests (`plugin.json`, `.claude-plugin/plugin.json`, `gemini-extension.json`).
 2. If the change came from a lesson, log it in [LEARNINGS.md](../LEARNINGS.md).
 3. Users update with their agent's plugin update command, or by copying the folders again.

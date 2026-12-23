@@ -1,0 +1,14 @@
+{
+  "name": "briannzau",
+  "owner": {
+    "name": "Brian Nzau"
+  },
+  "plugins": [
+    {
+      "name": "flyweight",
+      "source": "./",
+      "description": "Efficient and powerful plain-Markdown skills for any AI agent, with a built-in safety check."
+    }
+  ],
+  "description": "Plain-Markdown skills for any AI agent: spend less, do more, and audit other skills before you install them."
+}
