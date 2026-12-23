@@ -33,4 +33,4 @@ To check anyone else's skill before installing it, use the [skill-audit](skills/
 
 ## Reporting a problem
 
-Open an issue, or use GitHub's private vulnerability reporting on this repo for anything sensitive.
+Open an issue. For anything sensitive, [message Brian on LinkedIn](https://www.linkedin.com/in/briannzau) instead of posting it publicly.
