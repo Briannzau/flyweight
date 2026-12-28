@@ -5,7 +5,7 @@ description: Staged plan, build, test, ship loop with lean output. Use whenever 
 
 # Ship loop
 
-version: 1.3 (2026-12-23). Inspired by Agent Skills (stages) and Ponytail (build less).
+version: 1.4 (2026-12-28). Inspired by Agent Skills (stages) and Ponytail (build less).
 
 Four stages. Size each to the task: a one-line fix runs all four in a minute, a feature gets a written plan. Shrink a stage, never skip it.
 
@@ -23,7 +23,7 @@ Four stages. Size each to the task: a one-line fix runs all four in a minute, a 
 ## 2. Build
 - Small steps; each leaves the code compiling.
 - Match the surrounding code: names, patterns, error style. No drive-by refactors.
-- Comments explain why, not what.
+- Comments explain why, not what, in the same professional voice as the code.
 
 ## 3. Test
 - Write or update the test that proves the change (for a bug: the test that would have caught it). Red then green when practical.
@@ -36,7 +36,7 @@ Four stages. Size each to the task: a one-line fix runs all four in a minute, a 
 Before calling it done, run the verify skill on the change.
 
 Finish the job. If the user's standing rules (memory, preferences or the agent instructions file) let you merge your own PRs and apply database changes, do both without asking for each step. If no rule says so, stop at a green PR and ask once.
-1. Branch, commit with a plain message, push, open the PR: what changed, why, how verified, rollback.
+1. Branch, commit, push, open the PR: what changed, why, how verified, rollback. Titles name the improvement and the part it touches, the way good release notes do. The last one is the first thing a visitor sees, so never narrate the edit or paste the request in as the title.
 2. Review the diff once yourself: debug leftovers, secrets, unrelated edits, repo rules.
 3. CI green, mark ready, squash-merge. CI red: fix and repeat, never merge red.
 4. Database: apply the migration to production after merge, then run one read query that proves it landed.

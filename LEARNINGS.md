@@ -11,3 +11,4 @@ Reusable lessons from real tasks. Format: date | skill | lesson | evidence. A le
 - 2026-12-23 | verify | A model can say "I ran it" with no run to show for it. The skill now asks for raw output, but one ChatGPT retest still said it ran the code without showing any. | evals/RESULTS.md
 - 2026-12-23 | scout | Fresh-chat tests are the honest check: give the prompt without naming the skill and see whether it loads on its own. | evals/RESULTS.md
 - 2026-12-23 | lean, verify | Skills about how to work did not load on their own in fresh chats, and rewording the description did not fix it. A line in the claude.ai instructions did for verify; small requests still skip lean. Skills tied to a specific request did load. | evals/RESULTS.md
+- 2026-12-28 | ship-loop | "Commit with a plain message" produced titles that read as a play-by-play on a public repo's front page. The skill now asks for release-note wording. | User feedback on a public release
