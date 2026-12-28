@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "flyweight",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Nine plain-Markdown skills for any AI agent, in two groups. Efficient: lean, token-budget, codebase-map. Powerful: operator, ship-loop, verify, scout, skill-audit, dashboard-polish. No scripts, no links, one hook that prints a reminder.",
   "author": {
     "name": "Brian Nzau"
