@@ -23,7 +23,7 @@ Each row is one run on made-up data in a new private Claude chat, with the skill
 | dashboard-polish CSS | Headless Chrome with reduced motion off and on | Pass. With it on: a fade of about 150ms, no movement, delayed content visible, spinner stopped. The old block removed the fade too |
 | ship-loop, codebase-map, lean | Steps followed by hand on a small repo with a planted booking bug. Not a blind test | Pass. Two tests failed, then passed after the fix. The "try to break it" step then found a second bug that the tests had missed |
 | audit_skills.py | A fake skill with an email address, a private path, a key, a private ID, hidden text and a download piped to a shell | Pass. Every one caught |
-| Install 1.2.0 | Claude Code 2.1.358, Codex 0.180.0, Copilot CLI and OpenCode in new homes, from the branch | Pass. All 12 skills found in each |
+| Install 1.2.0 | The README lines in new homes, from the public repo: Claude Code 2.1.358, Codex 0.180.0, Copilot CLI, Gemini CLI and OpenCode | Pass. All 12 skills found in each |
 
 Always-on cost in Claude Code is about 730 tokens by its own estimate, up from 510 with nine skills.
 
