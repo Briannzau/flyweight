@@ -39,7 +39,7 @@ git clone https://github.com/Briannzau/flyweight
 mkdir -p ~/.agents/skills && cp -r flyweight/skills/* ~/.agents/skills/
 ```
 
-**Claude app**: open Plugins, choose Add, then Add marketplace, and enter `Briannzau/flyweight`. On a Team or Enterprise plan an owner may need to do this. To add one skill instead, choose Upload plugin and pick its zip from the [latest release](https://github.com/Briannzau/flyweight/releases/latest).
+**Claude app**: open Plugins, choose Add, then Add marketplace, and enter `Briannzau/flyweight`. On a Team or Enterprise plan an owner may need to do this. To add one skill instead, download its `SKILL.md` from the [skills folder](skills) and choose Upload plugin.
 
 **Other chat apps**: in ChatGPT, use Plugins > Skills if your plan has it. Anywhere else, open a `SKILL.md`, copy it, and paste it above your request.
 

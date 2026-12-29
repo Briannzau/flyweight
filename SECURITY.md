@@ -28,7 +28,7 @@ The script uses only the Python standard library and never runs on your machine 
 
 1. Read the files. The whole plugin is a few pages of Markdown.
 2. Run `python3 tools/audit_skills.py` in a clone.
-3. Pin a [release tag](https://github.com/Briannzau/flyweight/releases) or commit instead of tracking `main`, and read the diff before you update.
+3. Pin a commit, or a release tag if there is one, instead of tracking `main`, and read the diff before you update.
 
 To check anyone else's skill before installing it, use the [skill-audit](skills/skill-audit/SKILL.md) skill in this repo.
 
