@@ -124,7 +124,7 @@ You only need `skills/`. The rest is packaging, because each agent looks for its
 
 | Agent | What was checked | Result |
 |---|---|---|
-| Claude app | Made-up tasks in new chats | See the [results](evals/RESULTS.md) |
+| Claude app | Ordinary requests in new chats, with no skill named and no settings changed | 11 of 12 skills opened on their own. lean hasn't yet, though the answers stayed short. [Results](evals/RESULTS.md) |
 | Claude Code, Codex, GitHub Copilot CLI, Gemini CLI, OpenCode | The install steps above | All 12 skills load in each |
 | ChatGPT (Free plan) | verify and skill-audit pasted into a chat | Followed both. That plan has no skill install |
 

@@ -1,5 +1,34 @@
 # Eval results
 
+## 2026-12-29, versions 1.3.0 to 1.3.3: starting without being named
+
+Ordinary requests in new Claude app chats, with the plugin installed, no custom instructions and no skill named. All data is made up. One run each unless noted.
+
+| Request | Skill that opened |
+|---|---|
+| "Reply to Dana for me", and "tell Marcus we can't do the 20% discount" | reply, both times |
+| "What's still open on my list?", and "where are we on the Acme launch?" | reconcile, both times |
+| "Can I ship this?" with a bill splitter | verify |
+| "Write me a prompt for a coding agent to run overnight" | relay |
+| "Fix this bug" in a small project | ship-loop, then verify before reporting |
+| "Where do the themes live?" in a public repo | codebase-map |
+| "Make this card look better" | dashboard-polish |
+| "Saw a post saying this skill cuts code by 54%. Worth it?" | scout |
+| "I want to add this to my agent, thoughts?" | skill-audit |
+| "How should I set up a feature that sorts support tickets with AI?" | token-budget |
+| "Help me sort this out" about a team offsite | operator |
+| "I'm close to my usage limit, so go easy" with a repo question | None, two runs. The work was done in one command with a short answer |
+| "Is this right?" about one percentage | None. The answer was correct |
+| "What's the capital of Australia?", and a goodbye | None, as intended |
+
+**What it took:**
+- 1.3.0 had new descriptions and a soft reminder. reconcile opened; reply and verify did not.
+- 1.3.1 matched each kind of request to a skill in the reminder. reply and verify then opened. ship-loop did not, because the reminder didn't say who sent it and the agent stopped to question it.
+- 1.3.2 signed the reminder, and ship-loop opened. 1.3.3 gave lean its own trigger, which has not made it open yet.
+- The checks that passed before 1.3.3 were not all repeated on it. reply and reconcile were, with new wording.
+
+The per-message reminder is about 220 tokens. Not tested: full tasks in agents other than the Claude app, and private chats in the Claude app, which don't load plugins.
+
 ## 2026-12-29, version 1.2.0
 
 Each row is one run on made-up data in a new private Claude chat, with the skill file attached and named. That shows what a skill does when followed. It does not show whether the skill loads on its own, and one run is not a trend. The relay baseline ran in a chat that had already handled another case.
