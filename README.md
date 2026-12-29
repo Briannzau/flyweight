@@ -121,12 +121,12 @@ You only need `skills/`. The rest is packaging, because each agent looks for its
 
 | Agent | What was checked | Result |
 |---|---|---|
-| Claude app | Full tasks in fresh chats, before the wording was made vendor-neutral | dashboard-polish, scout and skill-audit loaded on their own. verify and lean needed the standing instruction, and lean still sat out a tiny request |
-| ChatGPT (Free plan) | verify and skill-audit pasted into a chat | Followed both. Installing wasn't possible on this plan |
-| Claude Code, Codex, GitHub Copilot CLI, Gemini CLI | The install lines above | All nine skills installed and listed. No full tasks run in Codex, Copilot or Gemini CLI yet |
-| OpenCode | Copied folders | All nine skills found. No full tasks run yet |
+| Claude app | Made-up tasks in new chats, some with and without the skill | Every skill tested did its job. A strong model is already good at clear tasks, so the gain was in details it skipped. verify and lean don't load on their own without the standing instruction above |
+| Claude Code, Codex, GitHub Copilot CLI, Gemini CLI | The install lines above | All 12 skills installed and listed. No full tasks run in Codex, Copilot or Gemini CLI yet |
+| OpenCode | Copied folders | All 12 skills found. No full tasks run yet |
+| ChatGPT (Free plan) | verify and skill-audit pasted into a chat, version 1.1 | Followed both. Installing wasn't possible on this plan |
 
-Cursor and others read the same folder but were not tested here.
+Cursor and others read the same folder but were not tested here. **Cost savings have not been measured yet**, so this page doesn't claim a number.
 
 Each skill has fixed checks in [evals/EVALS.md](evals/EVALS.md), and the latest run, including what failed and what hasn't been tested yet, is in [evals/RESULTS.md](evals/RESULTS.md). Rerun them when you change a skill.
 

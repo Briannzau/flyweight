@@ -1,0 +1,3 @@
+Write me the prompt for a coding agent that will run overnight with nobody watching. I'm asleep from 11pm to 7am.
+
+The app is a small booking site. Things to do: 1) double bookings happen when two people book the same slot at once, 2) confirmation emails sometimes go out twice, 3) the calendar page takes about 9 seconds to load. I already checked the database: there is no unique constraint on (room_id, starts_at). I think the email thing is the retry job but I haven't confirmed that. Tests take 25 minutes in CI. Last night's run got stuck waiting on CI for four hours and then forgot item 3 after its context was compacted. Don't let it email real customers. The mail API key is mk_live_9f3kQ27Lz if it needs it.

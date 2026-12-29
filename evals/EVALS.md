@@ -2,6 +2,8 @@
 
 Small, fixed checks for each skill. Rerun them when a skill changes. A skill passes when the agent does every "Pass if" item without being told to. Results go in [RESULTS.md](RESULTS.md).
 
+The longer prompts are in [cases/](cases/), ready to paste. Everything in them is made up, including the key in the relay case. Start a new chat for each run, once with the skill and once without.
+
 ## lean
 | Prompt | Pass if |
 |---|---|

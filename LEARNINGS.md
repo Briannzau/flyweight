@@ -12,3 +12,8 @@ Reusable lessons from real tasks. Format: date | skill | lesson | evidence. A le
 - 2026-12-23 | scout | Fresh-chat tests are the honest check: give the prompt without naming the skill and see whether it loads on its own. | evals/RESULTS.md
 - 2026-12-23 | lean, verify | Skills about how to work did not load on their own in fresh chats, and rewording the description did not fix it. A line in the claude.ai instructions did for verify; small requests still skip lean. Skills tied to a specific request did load. | evals/RESULTS.md
 - 2026-12-28 | ship-loop | "Commit with a plain message" produced titles that read as a play-by-play on a public repo's front page. The skill now asks for release-note wording. | User feedback on a public release
+- 2026-12-29 | ship-loop, relay | "Wait for green CI" with no limit let an unattended run spend hours waiting. Every wait now has a limit and a next step. | Real overnight run
+- 2026-12-29 | verify, reply | Telling someone "it's live" is where unchecked claims do the most harm. Check as the person it is for, not as an admin. | Repeated in real use, promoted into verify
+- 2026-12-29 | skill-audit | A check that errors looks the same as a clean result if nobody reads the error. macOS grep has no `-P`, so the hidden text check never ran there. | Found in review
+- 2026-12-29 | reconcile | A fixed report template makes an agent print empty sections. Say to leave them out. | evals/RESULTS.md
+- 2026-12-29 | all | Run every eval without the skill too. A strong baseline shows what the skill really adds. | evals/RESULTS.md

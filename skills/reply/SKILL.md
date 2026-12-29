@@ -21,7 +21,7 @@ If the matter is settled, say so and suggest not replying. Otherwise pick the on
 
 ## 3. Draft
 - Answer their question in the first line.
-- Say only what moves things forward. Cut what they already know, background they didn't ask for and tidy extras.
+- Say only what moves things forward. Cut what they already know, links they already confirmed getting, background they didn't ask for and tidy extras.
 - One clear ask at most, easy to say yes to, with the link, date or file it needs.
 - Match the channel: chat is a few plain sentences, email has a subject line and a greeting if the thread uses one.
 - Sound like the user. Go by their stated preferences first, then messages they wrote themselves. Without either, write plainly.
@@ -36,5 +36,5 @@ If the matter is settled, say so and suggest not replying. Otherwise pick the on
 
 ## 5. Hand it over
 - Give the draft first, ready to copy. Add a second version only if it takes a different approach or the user likes options.
-- Below it, in a line or two: anything to fill in, and anything in the thread they may have missed.
+- Below it, two short lines at most: what to fill in or check first, and anything in the thread they may have missed.
 - Don't send it unless the user has said to send this message. When they have, check the recipients and the thread first.

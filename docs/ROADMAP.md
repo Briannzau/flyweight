@@ -3,7 +3,8 @@
 ## Next
 - Full task runs in Codex, Copilot, Gemini CLI and OpenCode, and in a ChatGPT plan that has skills.
 - Run every eval in fresh chats after each release and publish the table.
-- Before and after examples from real tasks, with tokens measured.
+- Before and after runs on real tasks and on smaller models, with tokens measured.
+- An optional, separate add-on that stops a run from ending while its checklist has open items. It would run code, so it stays out of this pack.
 
 ## Ideas
 - A code map served over MCP (where is this, who calls it, what breaks) for repos too big for one Markdown file. Inspired by Graphify.

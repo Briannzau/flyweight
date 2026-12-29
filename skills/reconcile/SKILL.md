@@ -48,4 +48,4 @@ A search that found nothing is not proof that nothing happened. A source you cou
 3. What you closed or corrected, one line each.
 4. What you could not check.
 
-If nothing needs them, say that first. Don't pad the list to look thorough.
+If nothing needs them, say that first. Leave out any section that would be empty, and don't pad the list to look thorough.
