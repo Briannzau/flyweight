@@ -96,7 +96,7 @@ Details in [SECURITY.md](SECURITY.md). To check someone else's skill, use [skill
 Install the pack and work as usual. There are no settings to change.
 
 - Every skill's description says when to open it, and most agents read those descriptions from the first message.
-- In agents that support plugin hooks, [a short reminder](core/always-on.md) loads with each session and [one line](core/each-message.md) comes with each message. Gemini CLI loads the first one as context.
+- In agents that support plugin hooks, [a short reminder](core/always-on.md) loads with each session and [a shorter one](core/each-message.md) comes with each message. Gemini CLI loads the first one as context.
 - Quick questions are left alone, so small talk stays cheap.
 
 If you copied the folders instead of installing the plugin, you can paste [core/always-on.md](core/always-on.md) into your `AGENTS.md` for the same effect. Codex may ask you to trust the hooks the first time.
