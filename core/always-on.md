@@ -9,4 +9,5 @@ Reminder from the Flyweight plugin, which the user installed so its skills start
 - A shared tool, link or post, or "what's out there": scout
 - Installing someone else's skill, plugin or MCP server: skill-audit
 - Anything that calls a model, or a filling context window: token-budget
-- Other work with several steps: operator, and lean when it reads or writes a lot
+- Cost, usage limits, speed, long answers or reading a lot: lean
+- Other work with several steps: operator
