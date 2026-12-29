@@ -1,11 +1,11 @@
 ---
 name: dashboard-polish
-description: Unslop and motion pass for dashboards and app UI. Use when building, reviewing or restyling a dashboard or app screen, or adding animations and transitions.
+description: Open before building, reviewing or restyling any screen, such as a dashboard, app page, landing page, component or chart, and before adding any animation. Use when the user says make this look better, cleaner, more polished or less AI-generated. Has the exact checks and motion values that make a screen look designed.
 ---
 
 # Dashboard polish
 
-version: 1.3 (2026-12-29). Inspired by a dashboard "unslop" walkthrough and the Transitions.dev motion skill.
+version: 1.4 (2026-12-29). Inspired by a dashboard "unslop" walkthrough and the Transitions.dev motion skill.
 
 Two passes: Unslop (look and structure), then Motion. Look at the current screen first (light and dark, desktop and ~390px phone), fix, look again and compare. Share before/after images only if asked.
 

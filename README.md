@@ -54,7 +54,7 @@ Start a new session and ask for something normal:
 - "Reply to this thread for me" uses **reply**
 - "Write a prompt for an agent to run overnight" uses **relay**
 
-If a skill doesn't kick in, name it: "use the verify skill". To make them automatic, see [Turn them on by default](#turn-them-on-by-default).
+You don't have to name a skill or change any settings. To pick one yourself, say "use the verify skill".
 
 ## Efficient: spend less
 
@@ -70,11 +70,11 @@ If a skill doesn't kick in, name it: "use the verify skill". To make them automa
 |---|---|---|
 | [operator](skills/operator/SKILL.md) | How to partner on any task: what to read first, when to act and when to ask, how to report, how to learn from it | Daily use |
 | [ship-loop](skills/ship-loop/SKILL.md) | Plan, build, test, ship, sized to the task, ending in a live and checked change | Agent Skills |
-| [verify](skills/verify/SKILL.md) | Proves work actually works before calling it done: runs the real thing, tries to break it, reports with evidence | "It should work" being wrong too often |
-| [relay](skills/relay/SKILL.md) | Briefs a long or unattended run, keeps a checklist, puts limits on waiting, and resumes after a stop without redoing or skipping work | Runs that stalled overnight |
-| [reconcile](skills/reconcile/SKILL.md) | Checks what really happened before reporting status: a draft isn't sent, a merge isn't live, a promise isn't a result | To-do lists that were out of date |
-| [reply](skills/reply/SKILL.md) | Reads the whole thread, answers the real question, skips what the reader knows, and invents nothing | Drafts that needed five rounds of edits |
-| [scout](skills/scout/SKILL.md) | Turns a shared link or "what's out there?" into a checked list, then builds the idea instead of installing the product | A habit of taking things apart |
+| [verify](skills/verify/SKILL.md) | Proves work actually works before calling it done: runs the real thing, tries to break it, reports with evidence | Daily use |
+| [relay](skills/relay/SKILL.md) | Briefs a long or unattended run, keeps a checklist, puts limits on waiting, and resumes after a stop without redoing or skipping work | Daily use |
+| [reconcile](skills/reconcile/SKILL.md) | Checks what really happened before reporting status: a draft isn't sent, a merge isn't live, a promise isn't a result | Daily use |
+| [reply](skills/reply/SKILL.md) | Reads the whole thread, answers the real question, skips what the reader knows, and invents nothing | Daily use |
+| [scout](skills/scout/SKILL.md) | Turns a shared link or "what's out there?" into a checked list, then builds the idea instead of installing the product | Daily use |
 | [skill-audit](skills/skill-audit/SKILL.md) | Checks anyone else's skill, plugin, hook or MCP server for malware and prompt injection before you install it | Public skill malware research |
 | [dashboard-polish](skills/dashboard-polish/SKILL.md) | A checklist that removes the default AI look, plus motion rules with real durations and easings | A dashboard unslop walkthrough, Transitions.dev |
 
@@ -86,17 +86,20 @@ Public skill registries have a malware problem: a 2026 scan of almost 4,000 skil
 
 - Every skill is a single Markdown file. Nothing to execute.
 - Skills contain no links, so nothing is fetched at runtime.
-- The only hook prints [a short reminder file](core/always-on.md) when a session starts. Delete it if you like.
+- The two hooks only print short text files from this repo: [one](core/always-on.md) when a session starts and [one](core/each-message.md) with each message.
 - [tools/audit_skills.py](tools/audit_skills.py) runs on every pull request and fails on scripts, links, personal data, unsafe hooks, hidden Unicode, encoded blobs and known attack phrases.
 
 Details in [SECURITY.md](SECURITY.md). To check someone else's skill, use [skill-audit](skills/skill-audit/SKILL.md).
 
-## Turn them on by default
+## How they start on their own
 
-Skills often sit unused because nothing tells the agent to reach for them. [JetBrains tested one popular skill](https://blog.jetbrains.com/ai/2026/07/ponytail-skill-claude-tested) and it never turned itself on in 10 sessions without a hook. Some agents show the model only skill names, not what they are for. So add a standing instruction once:
+Install the pack and work as usual. There are no settings to change.
 
-- **Coding agents:** the Claude Code and Gemini CLI installs load [core/always-on.md](core/always-on.md) for you. Codex may ask you to trust the hook that prints it. Anywhere else, paste that file into your `AGENTS.md` or your agent's own instructions file.
-- **Chat apps:** put this line in your custom instructions: "Use lean and operator on every task, verify before saying done, reconcile before any status or to-do list, reply for any message I will send, relay for long runs and handoffs, and codebase-map plus ship-loop on coding tasks."
+- Every skill's description says when to open it, and most agents read those descriptions from the first message.
+- In agents that support plugin hooks, [a short reminder](core/always-on.md) loads with each session and [one line](core/each-message.md) comes with each message. Gemini CLI loads the first one as context.
+- Quick questions are left alone, so small talk stays cheap.
+
+If you copied the folders instead of installing the plugin, you can paste [core/always-on.md](core/always-on.md) into your `AGENTS.md` for the same effect. Codex may ask you to trust the hooks the first time.
 
 ## Before you use them
 
@@ -115,18 +118,17 @@ You only need `skills/`. The rest is packaging, because each agent looks for its
 | `marketplace.json`, `.agents/plugins/` | The plugin list, where Copilot and Codex look for it |
 | `.claude-plugin/` | Claude Code, whose marketplace install only looks under this name |
 | `gemini-extension.json` | Gemini CLI |
-| `core/`, `hooks/` | The session-start reminder and the hook that prints it |
+| `core/`, `hooks/` | The two short reminders and the hooks that print them |
 
 ## Tested
 
 | Agent | What was checked | Result |
 |---|---|---|
-| Claude app | Made-up tasks in new chats, some with and without the skill | Every skill tested did its job. A strong model is already good at clear tasks, so the gain was in details it skipped. verify and lean don't load on their own without the standing instruction above |
-| Claude Code, Codex, GitHub Copilot CLI, Gemini CLI | The install lines above | All 12 skills installed and listed. No full tasks run in Codex, Copilot or Gemini CLI yet |
-| OpenCode | Copied folders | All 12 skills found. No full tasks run yet |
-| ChatGPT (Free plan) | verify and skill-audit pasted into a chat, version 1.1 | Followed both. Installing wasn't possible on this plan |
+| Claude app | Made-up tasks in new chats | See the [results](evals/RESULTS.md) |
+| Claude Code, Codex, GitHub Copilot CLI, Gemini CLI, OpenCode | The install steps above | All 12 skills load in each |
+| ChatGPT (Free plan) | verify and skill-audit pasted into a chat | Followed both. That plan has no skill install |
 
-Cursor and others read the same folder but were not tested here. **Cost savings have not been measured yet**, so this page doesn't claim a number.
+Full tasks have only been run in the Claude app so far. Cursor and others read the same folder but were not tested. Cost savings have not been measured, so this page doesn't claim a number.
 
 Each skill has fixed checks in [evals/EVALS.md](evals/EVALS.md), and the latest run, including what failed and what hasn't been tested yet, is in [evals/RESULTS.md](evals/RESULTS.md). Rerun them when you change a skill.
 

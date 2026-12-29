@@ -1,11 +1,11 @@
 ---
 name: reconcile
-description: Check what really happened before reporting status, so nothing finished is listed as open and nothing open is called done. Use for to-do lists, follow-ups, reminders, status updates, "what's still open", "where are we on this" and "what do I owe people".
+description: Open before answering what is open, done, late or waiting. Covers to-do lists, status updates, follow-ups, reminders, handovers, "what's still open", "where are we on this", "did I do this" and "what do I owe people". Open it even when the list is short or pasted in, because lists go stale and a draft, a merge or someone's word is not proof that a thing is done.
 ---
 
 # Reconcile
 
-version: 1.0 (2026-12-29)
+version: 1.1 (2026-12-29)
 
 A list is a memory of what was true when someone wrote it. Before you repeat it, check it against what happened since.
 

@@ -1,11 +1,11 @@
 ---
 name: ship-loop
-description: Staged plan, build, test, ship loop with lean output. Use whenever writing or changing code, fixing a bug, or opening, merging or deploying a PR or database change.
+description: Open before writing or changing code in a project, fixing a bug, or opening, merging or deploying a pull request or database change. Open it for small fixes too. It scales down, and it covers the test, the review and the live check that quick fixes skip.
 ---
 
 # Ship loop
 
-version: 1.5 (2026-12-29). Inspired by Agent Skills (stages) and Ponytail (build less).
+version: 1.6 (2026-12-29). Inspired by Agent Skills (stages) and Ponytail (build less).
 
 Four stages. Size each to the task: a one-line fix runs all four in a minute, a feature gets a written plan. Shrink a stage, never skip it.
 

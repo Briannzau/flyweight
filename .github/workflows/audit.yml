@@ -10,5 +10,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Safety check (no scripts in skills, no links, one safe hook, no hidden text)
+      - name: Safety check (no scripts in skills, no links, safe hooks, no hidden text)
         run: python3 tools/audit_skills.py

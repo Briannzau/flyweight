@@ -8,7 +8,7 @@ This repo is built to keep all of that out, and a check looks for it on every ch
 
 - **Skills are plain Markdown.** Each skill folder holds one `SKILL.md` and nothing else. No scripts, no binaries, no dependencies.
 - **Skills contain no links.** Nothing is fetched at runtime, so what you read is exactly what runs.
-- **One optional hook, and it only prints a file.** `hooks/session-start.json` runs `cat` on [core/always-on.md](core/always-on.md) when a session starts. You can delete it and the skills still work.
+- **Two optional hooks, and they only print files.** `hooks/reminders.json` runs `cat` on [core/always-on.md](core/always-on.md) when a session starts and on [core/each-message.md](core/each-message.md) with each message. They read nothing you type. You can delete them and the skills still work.
 - **No network calls, no telemetry, no keys.**
 
 ## How it is enforced

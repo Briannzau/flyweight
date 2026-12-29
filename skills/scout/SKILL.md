@@ -1,11 +1,11 @@
 ---
 name: scout
-description: Turn a shared tool, post or repo, or a "what's out there" question, into a verified landscape and versions we own. Use when the user shares tools or content, asks what exists, or asks how to make something 10x better.
+description: Open when the user shares a tool, link, post, repo or list of products, asks what exists or what is best, or asks how to make something 10x better. Checks claims against independent sources, skips the unsafe ones and turns the best idea into something the user owns.
 ---
 
 # Scout
 
-version: 1.2 (2026-12-23)
+version: 1.3 (2026-12-29)
 
 Find what has already been built, check it, keep the idea, and build our own version that fits the user's systems.
 

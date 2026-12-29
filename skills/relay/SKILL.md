@@ -1,11 +1,11 @@
 ---
 name: relay
-description: Brief a long or unattended agent run, keep it from stalling, and resume it without losing the thread. Use when writing a prompt or handoff for another agent or session, when a task will run for a long time or with nobody watching, and when picking up work after a stop, a crash or a context compaction.
+description: Open before writing a prompt, brief or handoff for another agent, session or person, before starting work that is long, overnight or unattended, and when picking up work that stopped, crashed or lost its context. Adds the stop rules, checklist and resume steps that keep a run from stalling or forgetting items.
 ---
 
 # Relay
 
-version: 1.0 (2026-12-29)
+version: 1.1 (2026-12-29)
 
 Long runs fail in three ways: the brief left something out, the agent got stuck waiting, or it forgot the plan halfway. Put the plan in a file, put limits on every wait, and anyone can pick up the baton.
 

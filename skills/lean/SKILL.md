@@ -1,11 +1,11 @@
 ---
 name: lean
-description: Spend fewer tokens on every task with short answers, minimal code and cheap tool use. Use on every task, and above all in long sessions, big repos, or when the user mentions cost, limits or speed.
+description: Open before work that reads many files, logs or pages, in long sessions and big repos, before writing new code, and when the user mentions cost, limits, speed or answers that are too long. Keeps answers short, code minimal and tool use cheap. Not needed for a quick question.
 ---
 
 # Lean
 
-version: 1.1 (2026-12-23). Inspired by Ponytail and other "write less" skills, rebuilt around what independent tests actually measured.
+version: 1.2 (2026-12-29). Inspired by Ponytail and other "write less" skills, rebuilt around what independent tests actually measured.
 
 Most wasted tokens are not in the answer. They come from rereading files, dumping logs, writing code nobody needed and explaining what was already obvious. Cut those first.
 

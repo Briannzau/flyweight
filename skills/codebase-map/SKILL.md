@@ -1,11 +1,11 @@
 ---
 name: codebase-map
-description: Build or reuse a compact map of a repo so files aren't reread. Use at the start of any coding task in a repo, and refresh it after merges.
+description: Open at the start of any coding task in a repo, and for questions such as "where is this", "how does this work" or "what touches this". Builds one small map of the repo and reuses it, so files are not reread every session. Refresh it after merges.
 ---
 
 # Codebase map
 
-version: 1.1 (2026-12-23). Inspired by Graphify.
+version: 1.2 (2026-12-29). Inspired by Graphify.
 
 Goal: answer "where is X" and "what touches Y" from one small file instead of grepping and rereading the repo every session.
 
