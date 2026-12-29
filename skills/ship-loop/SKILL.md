@@ -5,7 +5,7 @@ description: Staged plan, build, test, ship loop with lean output. Use whenever 
 
 # Ship loop
 
-version: 1.4 (2026-12-28). Inspired by Agent Skills (stages) and Ponytail (build less).
+version: 1.5 (2026-12-29). Inspired by Agent Skills (stages) and Ponytail (build less).
 
 Four stages. Size each to the task: a one-line fix runs all four in a minute, a feature gets a written plan. Shrink a stage, never skip it.
 
@@ -30,6 +30,7 @@ Four stages. Size each to the task: a one-line fix runs all four in a minute, a 
 - Run the narrowest useful set: changed tests, typecheck, lint on touched files. Full suite only when the repo or user asks, or a lot broke.
 - On failure rerun only what failed. Don't rerun a passing check when nothing changed.
 - Never skip, delete or loosen a test to get green.
+- Two tries at the same failure, then change approach. After 15 minutes without progress, write down what you tried and move to the next piece of work.
 - UI change: load the page once (headless browser is fine), check the changed state at desktop and ~390px width.
 
 ## 4. Ship
@@ -38,8 +39,9 @@ Before calling it done, run the verify skill on the change.
 Finish the job. If the user's standing rules (memory, preferences or the agent instructions file) let you merge your own PRs and apply database changes, do both without asking for each step. If no rule says so, stop at a green PR and ask once.
 1. Branch, commit, push, open the PR: what changed, why, how verified, rollback. Titles name the improvement and the part it touches, the way good release notes do. The last one is the first thing a visitor sees, so never narrate the edit or paste the request in as the title.
 2. Review the diff once yourself: debug leftovers, secrets, unrelated edits, repo rules.
-3. CI green, mark ready, squash-merge. CI red: fix and repeat, never merge red.
-4. Database: apply the migration to production after merge, then run one read query that proves it landed.
+3. CI green, mark ready, squash-merge. CI red: fix it within the two-try limit, never merge red. Run the checks locally first, so CI confirms instead of discovers.
+   - Don't sit watching CI. Carry on with other work and check back. If it is still running after 15 minutes, turn on auto-merge if the repo and the user's rules allow it, or leave the PR open and say so.
+4. Database: apply the migration to production after merge, then run one read query that proves it landed. If one may have half run, check its state before running it again.
 5. Deploy: confirm production is live (deploy READY, health check, or the page loads with the change). If blocked, say exactly why and what unblocks it.
 6. Iterate in production: if something is off, ship a follow-up PR instead of holding the first.
 
@@ -48,5 +50,5 @@ Still ask first: deleting data or repos, rotating credentials, spending money, a
 ## Report
 Lead with the outcome and the link. At most 3 bullets on what changed. End with "Still open:" and a list, or "Still open: nothing".
 
-## Lean output
-Follow the lean skill for answers, code size and tool use.
+## Works with
+lean for answers, code size and tool use. relay when the work is long, unattended or handed to another session.

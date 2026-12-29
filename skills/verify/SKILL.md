@@ -1,11 +1,11 @@
 ---
 name: verify
-description: Prove work actually works, with evidence, before calling it done. Use when the user asks if something is done, ready, correct or safe to ship, and before saying a fix, feature, deploy, data change, analysis or research answer is finished.
+description: Prove work actually works, with evidence, before calling it done. Use when the user asks if something is done, ready, correct or safe to ship, and before saying a fix, feature, deploy, data change, analysis or research answer is finished, or telling anyone that something works, is live or is ready for them.
 ---
 
 # Verify
 
-version: 1.3 (2026-12-23)
+version: 1.4 (2026-12-29)
 
 "It should work" is a guess. Done means you watched it work.
 
@@ -18,6 +18,7 @@ Write one line per claim: what a user would see, what a command prints, what a q
 - UI: open the page (a headless browser or the user's browser), do the action, and check the result at desktop and phone width.
 - Data: run a read query after the write and compare it with what you expected.
 - Deploys: confirm the new version is live (deploy status, health check, the change visible on the page).
+- Access and roles: check as the person it is for, with their role, account or a preview of their view. An admin seeing it proves nothing about anyone else.
 - Numbers: recompute a sample in code and check totals against the source.
 
 ## 3. Try to break it
@@ -28,7 +29,13 @@ Pick the 3 most likely failures and test them: empty input, bad input, logged ou
 - Research claims: two independent sources, or say it's single-source. Creator numbers are claims until someone else measures them.
 - Anything time-sensitive: check the date of the source.
 
-## 5. Report with evidence
+## 5. Before you tell someone else
+A message that says "it's live" or "you have access" is a claim too, and it is harder to take back.
+- Check each claim in the draft now, not from memory of an earlier check.
+- Check it from the reader's side: their role, their link, the page they will open. A page that opens but shows no data does not work.
+- If a claim fails, fix the problem or change the message. If you can't check it, leave it out or say it isn't confirmed.
+
+## 6. Report with evidence
 | Claim | How checked | Result |
 |---|---|---|
 | Login works on mobile | Opened /login at 390px, signed in | Lands on /home |

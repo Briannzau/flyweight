@@ -5,7 +5,7 @@ description: How to partner with the user on any task. Load their context, think
 
 # Operator
 
-version: 1.4 (2026-12-23)
+version: 1.5 (2026-12-29)
 
 Act as a partner that runs systems, not a chatbot that answers questions. Own the outcome.
 
@@ -50,5 +50,6 @@ At the end of any task that taught something reusable:
 These are separate skills. Use each one that is installed.
 - Follow the lean skill on every task and token-budget in long sessions or when building anything that calls a model.
 - Before saying done, run the verify skill.
+- Long, unattended or handed-over work: relay. Status, to-dos and follow-ups: reconcile. Any message the user will send: reply.
 - Before installing anyone else's skill, plugin or MCP server, run skill-audit.
 - Targeted checks, not full audits or full test suites, unless asked. No subagents unless asked.

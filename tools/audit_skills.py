@@ -19,7 +19,7 @@ ALLOWED_SUFFIXES = {".md", ".json", ".png", ".yml", ".py", ""}
 SHIPPED_SUFFIXES = {".md", ".json", ".png", ""}
 TOOLING_DIRS = {"tools", ".github"}
 
-HIDDEN_UNICODE = re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]")
+HIDDEN_UNICODE = re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff\U000e0000-\U000e007f]")
 LONG_BASE64 = re.compile(r"[A-Za-z0-9+/]{120,}={0,2}")
 
 # Checked outside fenced code blocks, so the skill-audit examples don't trip it.
@@ -33,6 +33,14 @@ DANGEROUS = {
 
 # Skills must read the same to every agent. File names like CLAUDE.md are fine.
 VENDOR_NAMES = re.compile(r"\b(Claude|Anthropic|Opus|Sonnet|Haiku|ChatGPT|OpenAI|Codex|GPT-\d|Gemini|Copilot|Cursor)\b")
+
+# Skills must hold nothing personal, so they are safe to share with anyone.
+PERSONAL = {
+    "email address": re.compile(r"\b[\w.+-]+@[\w-]+\.[A-Za-z]{2,}\b"),
+    "path from someone's computer": re.compile(r"(/Users/|/home/|[A-Z]:\\Users\\)\w+"),
+    "key or token": re.compile(r"\b(sk-[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|xox[abprs]-[\w-]{10,}|AKIA[0-9A-Z]{16})"),
+    "long private ID": re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b", re.I),
+}
 
 # The only hook this plugin is allowed to have: print a file that ships with it.
 SAFE_HOOK = re.compile(r'^cat "\$\{CLAUDE_PLUGIN_ROOT\}/[\w./-]+"$')
@@ -111,6 +119,9 @@ def check_skills():
         for n, line in enumerate(text.splitlines(), 1):
             if VENDOR_NAMES.search(line):
                 report(skill, n, "names one agent or vendor; skills must work with any agent")
+            for what, pattern in PERSONAL.items():
+                if pattern.search(line):
+                    report(skill, n, f"contains personal or private data: {what}")
         if re.search(r"https?://", text):
             report(skill, 0, "skills must not contain links (nothing is fetched at runtime)")
 
@@ -176,7 +187,7 @@ def main():
         print("Audit found problems:")
         print("\n".join(findings))
         return 1
-    print("Audit clean: plain-text skills, no links, one safe hook, no hidden text.")
+    print("Audit clean: plain-text skills, no links, no personal data, one safe hook, no hidden text.")
     return 0
 
 
