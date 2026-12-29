@@ -5,7 +5,7 @@ description: Open before work that reads many files, logs or pages, in long sess
 
 # Lean
 
-version: 1.2 (2026-12-29). Inspired by Ponytail and other "write less" skills, rebuilt around what independent tests actually measured.
+version: 1.3 (2026-12-29). Inspired by Ponytail and other "write less" skills, rebuilt around what independent tests actually measured.
 
 Most wasted tokens are not in the answer. They come from rereading files, dumping logs, writing code nobody needed and explaining what was already obvious. Cut those first.
 
@@ -36,4 +36,4 @@ Then write the minimum that works. Never cut validation, error handling, securit
 - Use a subagent only when the work is big and truly independent. Each one starts cold and rereads everything.
 
 ## Check it worked
-If cost matters, measure before and after (your agent's usage or cost command, lines written). A saving without a number is a guess. An independent test of a popular "write less" skill found about 15% less code and 10% lower cost, not the 54% it advertised. Aim for that kind of real gain and don't claim more.
+If cost matters, measure before and after (your agent's usage or cost command, lines written). A saving without a number is a guess. Results depend on the work: two independent tests of one popular "write less" skill measured 15% and 56% less code, with 10% and 31% lower cost. The savings come from tasks with room to over-build, so quote your own number, not someone else's.

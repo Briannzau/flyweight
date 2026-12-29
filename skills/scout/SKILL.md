@@ -5,7 +5,7 @@ description: Open when the user shares a tool, link, post, repo or list of produ
 
 # Scout
 
-version: 1.3 (2026-12-29)
+version: 1.4 (2026-12-29)
 
 Find what has already been built, check it, keep the idea, and build our own version that fits the user's systems.
 
@@ -24,7 +24,7 @@ Always skip: token routers that send code through unknown providers, abliterated
 
 ## 3. Verify (search, don't recall)
 - For each kept item find the official repo or site, stars and last commit, license, and any independent test.
-- Prefer independent measurements over the creator's numbers, and say when a claim fails ("advertised 54%, measured 15%").
+- Prefer independent measurements over the creator's numbers, and say when tests disagree ("the author reports 54%, two independent tests found 15% and 56%").
 - Read the source (README, SKILL.md, config) to learn how it works. Don't run it.
 
 ## 4. Widen to the landscape (the 40,000 ft view)
