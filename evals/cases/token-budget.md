@@ -1,0 +1,1 @@
+Design how we should tag 10,000 bank transactions a month by category using AI. Keep it short. Each row has a date, merchant, amount and free-text memo. About 60% are repeat merchants. The draft prompt starts with today's date and a request ID, then the 40-category list, then one transaction. It also asks the model to add up the total per category.

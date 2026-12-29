@@ -5,14 +5,14 @@ description: Keep a long session or an LLM-powered feature cheap without losing 
 
 # Token budget
 
-version: 1.1 (2026-12-23)
+version: 1.2 (2026-12-29)
 
 Quality comes from the right context, not more context. Spend tokens where judgment happens, and let code do the rest.
 
 ## In a long session
 - Keep always-on context small. An agent instructions file (AGENTS.md, CLAUDE.md, GEMINI.md or similar) should stay under about 100 lines and point to details instead of holding them.
 - Load on demand. Skills, docs and maps are read when the task needs them, not up front.
-- Before the window fills, or when switching to a new subtask, write a handoff note (goal, done, next, gotchas, key paths, at most 10 lines) where the next session will find it, then continue from the note.
+- Before the window fills, or when switching to a new subtask, write a handoff note (goal, done, next, gotchas, key paths, at most 10 lines) where the next session will find it, then continue from the note. For a run with many items, use the relay skill's checklist instead.
 - After a long debugging detour, summarize what you learned in 3 lines and drop the dead ends from your reasoning.
 - Check context use when a session feels slow or vague (many agents have a `/context` or `/status` command). Large tool results and pasted files are the usual cause.
 

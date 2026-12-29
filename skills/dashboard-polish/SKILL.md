@@ -5,7 +5,7 @@ description: Unslop and motion pass for dashboards and app UI. Use when building
 
 # Dashboard polish
 
-version: 1.2 (2026-12-23). Inspired by a dashboard "unslop" walkthrough and the Transitions.dev motion skill.
+version: 1.3 (2026-12-29). Inspired by a dashboard "unslop" walkthrough and the Transitions.dev motion skill.
 
 Two passes: Unslop (look and structure), then Motion. Look at the current screen first (light and dark, desktop and ~390px phone), fix, look again and compare. Share before/after images only if asked.
 
@@ -39,7 +39,8 @@ Charts
 - Every widget has empty, loading and error states.
 
 Identity and detail
-- Real logos for companies and products at one size; overlap-stack them when showing several; initials as fallback.
+- Real logos for companies and products at one size; overlap-stack them when showing several. No logo to hand: write the name, never a letter in a box.
+- Plain icons that say what the control does. No sparkles, stars or wands to mean "AI".
 - Categories have a fixed icon and color everywhere.
 - Numbers: tabular figures, right-aligned in tables, one currency format, no false precision.
 
@@ -77,14 +78,15 @@ Don't
 - Hold content behind an intro animation.
 
 Accessibility
-- Under `prefers-reduced-motion: reduce`: drop translate and scale, keep opacity fades of 150ms or less, stop loops.
+- Under `prefers-reduced-motion: reduce`: drop translate and scale, keep opacity fades of 150ms or less, stop loops. The block below does this for transitions and jumps keyframe animations to their end. Give a stopped spinner a text label.
 - Focus rings always visible.
 
 Tokens (define once, in the design kit if there is one)
 ```css
 :root{--dur-micro:120ms;--dur-sm:180ms;--dur-md:240ms;--dur-lg:340ms;
 --ease-out:cubic-bezier(.16,1,.3,1);--ease-in:cubic-bezier(.4,0,1,1);--ease-move:cubic-bezier(.65,0,.35,1)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;
+animation-iteration-count:1!important;transition-property:opacity!important;transition-duration:150ms!important;transition-delay:0s!important}}
 ```
 
 ## Report

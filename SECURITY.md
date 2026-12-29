@@ -18,6 +18,7 @@ This repo is built to keep all of that out, and a check looks for it on every ch
 - a skill contains a link
 - a skill names one agent or vendor, so they stay usable everywhere
 - a hook does anything other than print a file that ships with the plugin
+- a skill contains an email address, a path from someone's computer, a key or a private ID
 - any file contains hidden or direction-changing Unicode, or a long encoded blob
 - any skill pipes a download into a shell, tells the agent to hide things from the user, turns off safety settings, or points at a known exfiltration service
 
@@ -27,7 +28,7 @@ The script uses only the Python standard library and never runs on your machine 
 
 1. Read the files. The whole plugin is a few pages of Markdown.
 2. Run `python3 tools/audit_skills.py` in a clone.
-3. Pin a release tag or commit instead of tracking `main`, and read the diff before you update.
+3. Pin a [release tag](https://github.com/Briannzau/flyweight/releases) or commit instead of tracking `main`, and read the diff before you update.
 
 To check anyone else's skill before installing it, use the [skill-audit](skills/skill-audit/SKILL.md) skill in this repo.
 

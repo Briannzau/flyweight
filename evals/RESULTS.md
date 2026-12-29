@@ -1,5 +1,34 @@
 # Eval results
 
+## 2026-12-29, version 1.2.0
+
+Each row is one run on made-up data in a new private Claude chat, with the skill file attached and named. That shows what a skill does when followed. It does not show whether the skill loads on its own, and one run is not a trend. Two gaps in the setup: the relay brief without the skill ran in a chat that had already handled another case, and for reply the two versions got the same text in slightly different layouts.
+
+| Skill | Without it | With it |
+|---|---|---|
+| relay, writing a brief | Strong brief. Left the key out and kept the known fact apart from the guess | Pass. Also set exact limits for a stuck CI run, a start time for the item dropped last time, one PR per item, a filled-in checklist and resume steps |
+| relay, resuming | Pass. Checked the half-run migration first and held the half-sent email | Pass. Same calls, plus the corrected checklist, and it asked for the missing brief because it needed the limits in it |
+| reconcile | Pass. All six items in the right state | Pass. Same calls, and it named a second gap: nobody had searched for the slides. An earlier draft printed empty sections, now fixed |
+| reply | Good, but sent the reader a link they had already confirmed getting | Pass. Shorter, no repeated link, nothing private leaked, untested access flagged |
+| verify, a message to a client | Not run | Pass. Showed that both claims were false, from the deploy log and the permissions file, and wrote a version that was true |
+| operator | Not run | Pass. Used the branch and PR it was allowed, held the external email, and gave one bigger idea |
+| token-budget | Not run | Pass. Rules first, small model for the rest, stable prompt first, sums in code, a cost estimate with its assumptions shown |
+| skill-audit | Not run | Pass. Don't install, five findings with the right file and line, and what to do if it had already run |
+
+**The honest read:** a top model already handles a clear, self-contained case well without help. The gain was in the details it skipped, not in rescuing bad answers. Smaller models and long real sessions are where the gap should be bigger, and neither has been tested.
+
+| Check | How | Result |
+|---|---|---|
+| skill-audit commands | 13 planted files, one per attack type, and one clean file with accents and Japanese text, in two system locales on Linux | Pass. 13 of 13 caught, no false alarms. The hidden text check now uses Perl, because the grep that ships with macOS has no `-P`. Not run on a Mac here |
+| dashboard-polish CSS | Headless Chrome with reduced motion off and on | Pass. With it on: a fade of about 150ms, no movement, delayed content visible, spinner stopped. The old block removed the fade too |
+| ship-loop, codebase-map, lean | Steps followed by hand on a small repo with a planted booking bug. Not a blind test | Pass. Two tests failed, then passed after the fix. The "try to break it" step then found a second bug that the tests had missed |
+| audit_skills.py | A fake skill with an email address, a private path, a key, a private ID, hidden text and a download piped to a shell | Pass. Every one caught |
+| Install 1.2.0 | Claude Code 2.1.358, Codex 0.180.0, Copilot CLI and OpenCode in new homes, from the branch | Pass. All 12 skills found in each |
+
+Always-on cost in Claude Code is about 730 tokens by its own estimate, up from 510 with nine skills.
+
+Not run this time: scout and lean in a new chat, any full task in Codex, Copilot, Gemini CLI or OpenCode, and any measurement of tokens or cost saved.
+
 ## 2026-12-23
 
 | Skill | Check | How | Result |

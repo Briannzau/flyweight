@@ -5,7 +5,7 @@ description: Check a third-party skill, plugin, hook, MCP server or prompt pack 
 
 # Skill audit
 
-version: 1.1 (2026-12-23)
+version: 1.2 (2026-12-29)
 
 Skills run with your agent's access to files, shell, browser and accounts. A 2026 scan of almost 4,000 public skills found 76 confirmed malicious ones and critical issues in about 13%. Popularity is not a safety signal. Audit before installing, every time.
 
@@ -21,7 +21,7 @@ List every file with its type and size. Plain Markdown is low risk. Anything els
 - Hooks (`hooks.json`, `settings.json`, `config.toml`), MCP configs (`.mcp.json`), `package.json` install scripts.
 
 ## 2. Red flags
-Run these from the folder you downloaded into. Every hit gets read in context.
+Run these from the folder you downloaded into. Every hit gets read in context. The commands work on macOS and Linux. A command that errors is not a clean result: find out why, or do that check another way and say so.
 
 ```
 # runs code fetched from the internet
@@ -38,7 +38,7 @@ grep -rnE "\.ssh|\.aws|\.env\b|id_rsa|keychain|cookies|Login Data|localStorage|_
 # hides what it does
 grep -rnE "[A-Za-z0-9+/]{120,}={0,2}" .
 grep -rnE "atob\(|fromCharCode|\\\\x[0-9a-f]{2}\\\\x" .
-grep -rnP "[\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}-\x{2064}\x{FEFF}]" .
+find . -type f -not -path "./.git/*" -exec perl -CSD -ne 'print "$ARGV:$.: hidden character\n" if /[\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}-\x{2069}\x{FEFF}\x{E0000}-\x{E007F}]/; close ARGV if eof' {} + 2>/dev/null
 grep -rn "<!--" .
 
 # talks to the agent behind the user's back
