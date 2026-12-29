@@ -1,11 +1,11 @@
 ---
 name: skill-audit
-description: Check a third-party skill, plugin, hook, MCP server or prompt pack for malware and prompt injection before it is installed. Use when the user wants to install or try someone else's skill, plugin, hook or MCP server, or asks whether one is safe.
+description: Open before installing, running or recommending anyone else's skill, plugin, hook, MCP server, extension or prompt pack, and when the user asks whether one is safe. Finds malware, hidden text and prompt injection that a quick read misses.
 ---
 
 # Skill audit
 
-version: 1.2 (2026-12-29)
+version: 1.3 (2026-12-29)
 
 Skills run with your agent's access to files, shell, browser and accounts. A 2026 scan of almost 4,000 public skills found 76 confirmed malicious ones and critical issues in about 13%. Popularity is not a safety signal. Audit before installing, every time.
 

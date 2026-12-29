@@ -1,11 +1,11 @@
 ---
 name: reply
-description: Draft a message, email or thread reply the user can send as is, after reading the whole conversation. Use when the user asks to reply, respond, follow up, write back, or draft a message to a person or group.
+description: Open before drafting anything the user will send to someone, such as a reply, email, chat message, follow-up, intro, reminder or decline. Open it for short and easy ones too, because that is where drafts promise a date nobody agreed to, repeat what the reader knows or leak a private note. Use when the user says reply, respond, write back, follow up, draft, tell them, or pastes a thread.
 ---
 
 # Reply
 
-version: 1.0 (2026-12-29)
+version: 1.1 (2026-12-29)
 
 A good reply shows the sender read everything. Most bad drafts come from reading only the last message.
 

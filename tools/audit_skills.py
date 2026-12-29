@@ -42,12 +42,13 @@ PERSONAL = {
     "long private ID": re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b", re.I),
 }
 
-# The only hook this plugin is allowed to have: print a file that ships with it.
+# The only hooks this plugin may have: print a file that ships with it.
+HOOK_EVENTS = {"SessionStart", "UserPromptSubmit"}
 SAFE_HOOK = re.compile(r'^cat "\$\{CLAUDE_PLUGIN_ROOT\}/[\w./-]+"$')
 
 # Each agent looks for its own manifest. They all describe the same skills.
 MANIFESTS = ("plugin.json", ".claude-plugin/plugin.json", "gemini-extension.json")
-HOOKS_PATH = "./hooks/session-start.json"
+HOOKS_PATH = "./hooks/reminders.json"
 # The plugin list, in the places different agents look for it.
 PLUGIN_LISTS = ("marketplace.json", ".agents/plugins/marketplace.json", ".claude-plugin/marketplace.json")
 
@@ -112,6 +113,8 @@ def check_skills():
         name, description = match.groups()
         if name.strip() != folder.name:
             report(skill, 2, f"name '{name}' does not match folder '{folder.name}'")
+        if ": " in description or " #" in description:
+            report(skill, 3, "': ' or ' #' in a description breaks its YAML, and the skill then never loads")
         if len(description) > 1024:
             report(skill, 3, "description is longer than 1024 characters")
         if not re.search(r"^version: \d+\.\d+", text, re.M):
@@ -136,7 +139,7 @@ def check_hooks():
             for group in groups:
                 for hook in group.get("hooks") or [group]:
                     command = hook.get("command", "")
-                    if event != "SessionStart" or hook.get("args") or not SAFE_HOOK.match(command):
+                    if event not in HOOK_EVENTS or hook.get("args") or not SAFE_HOOK.match(command):
                         report(hooks_file, 0, f"hook not allowed: {event} -> {command}")
 
 
@@ -187,7 +190,7 @@ def main():
         print("Audit found problems:")
         print("\n".join(findings))
         return 1
-    print("Audit clean: plain-text skills, no links, no personal data, one safe hook, no hidden text.")
+    print("Audit clean: plain-text skills, no links, no personal data, safe hooks, no hidden text.")
     return 0
 
 

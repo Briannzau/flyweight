@@ -1,0 +1,1 @@
+If a flyweight skill fits this request, open it before answering, even for a small task: reply, reconcile, verify, relay, codebase-map, ship-loop, dashboard-polish, scout, skill-audit, token-budget, operator, lean. Skip this for quick questions, or if the skill is already open.

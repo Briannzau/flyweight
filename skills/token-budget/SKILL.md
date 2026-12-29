@@ -1,11 +1,11 @@
 ---
 name: token-budget
-description: Keep a long session or an LLM-powered feature cheap without losing quality, by managing the context window, model choice, caching and batching. Use in long sessions, when context is filling up, and when building anything that calls a model (agents, pipelines, chat features, evals).
+description: Open before building anything that calls a model, such as an agent, pipeline, chat feature, classifier or eval, and when the user mentions tokens, usage, limits, model choice or AI cost. Also open it when a session gets long or the context is filling up.
 ---
 
 # Token budget
 
-version: 1.2 (2026-12-29)
+version: 1.3 (2026-12-29)
 
 Quality comes from the right context, not more context. Spend tokens where judgment happens, and let code do the rest.
 

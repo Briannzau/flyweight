@@ -2,7 +2,7 @@
 
 ## 2026-12-29, version 1.2.0
 
-Each row is one run on made-up data in a new private Claude chat, with the skill file attached and named. That shows what a skill does when followed. It does not show whether the skill loads on its own, and one run is not a trend. Two gaps in the setup: the relay brief without the skill ran in a chat that had already handled another case, and for reply the two versions got the same text in slightly different layouts.
+Each row is one run on made-up data in a new private Claude chat, with the skill file attached and named. That shows what a skill does when followed. It does not show whether the skill loads on its own, and one run is not a trend. The relay baseline ran in a chat that had already handled another case.
 
 | Skill | Without it | With it |
 |---|---|---|
@@ -15,7 +15,7 @@ Each row is one run on made-up data in a new private Claude chat, with the skill
 | token-budget | Not run | Pass. Rules first, small model for the rest, stable prompt first, sums in code, a cost estimate with its assumptions shown |
 | skill-audit | Not run | Pass. Don't install, five findings with the right file and line, and what to do if it had already run |
 
-**The honest read:** a top model already handles a clear, self-contained case well without help. The gain was in the details it skipped, not in rescuing bad answers. Smaller models and long real sessions are where the gap should be bigger, and neither has been tested.
+**What this means:** a top model already handles a clear, self-contained case well without help. The gain was in the details it skipped. Smaller models and long real sessions have not been tested.
 
 | Check | How | Result |
 |---|---|---|

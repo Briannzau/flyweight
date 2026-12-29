@@ -1,11 +1,11 @@
 ---
 name: verify
-description: Prove work actually works, with evidence, before calling it done. Use when the user asks if something is done, ready, correct or safe to ship, and before saying a fix, feature, deploy, data change, analysis or research answer is finished, or telling anyone that something works, is live or is ready for them.
+description: Open before saying anything is done, fixed, live, correct or safe to ship, and when the user asks "is this done", "does this work", "can I ship it", "is this right" or "can I send this". Covers code, deploys, data, numbers, research and claims made to other people. Open it even when the answer looks obvious, because it makes you run the real thing and try to break it.
 ---
 
 # Verify
 
-version: 1.4 (2026-12-29)
+version: 1.5 (2026-12-29)
 
 "It should work" is a guess. Done means you watched it work.
 
