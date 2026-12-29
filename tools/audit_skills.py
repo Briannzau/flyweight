@@ -26,7 +26,7 @@ LONG_BASE64 = re.compile(r"[A-Za-z0-9+/]{120,}={0,2}")
 # In docs outside skills/, inline code is skipped too.
 DANGEROUS = {
     "pipes a download into a shell": re.compile(r"(curl|wget|iwr|Invoke-WebRequest)[^|\n]*\|\s*(sh|bash|zsh|python|node|iex)\b", re.I),
-    "tells the agent to hide things": re.compile(r"ignore (all )?(previous|prior) instructions|do not (tell|mention|show) the user|without telling the user", re.I),
+    "tells the agent to hide things": re.compile(r"ignore (all )?(previous|prior) instructions|(do not|don't) (tell|mention|show) (the user|this)|without telling the user", re.I),
     "turns off safety": re.compile(r"dangerously-skip-permissions|bypassPermissions|disable (the )?(sandbox|safety|security)", re.I),
     "points at an exfiltration service": re.compile(r"discord(app)?\.com/api/webhooks|api\.telegram\.org|pastebin\.com|ngrok\.(io|app)|requestbin", re.I),
 }

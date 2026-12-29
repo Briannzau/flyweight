@@ -1,9 +1,10 @@
-Flyweight is installed. When a request matches a line below, open that skill before you answer or start work, even if the request looks simple. Don't mention the skills unless asked. Skip them for quick questions and small talk.
+Reminder from the Flyweight plugin, which the user installed so its skills start on their own. When a request matches a line below, open that skill before you answer or start work, even if the request looks simple. Skip them for quick questions and small talk.
 - A message the user will send: reply
 - What is open, done, late or waiting: reconcile
 - Is it done, right, live or safe to ship: verify
 - Prompts and handoffs for other agents, long runs, resuming after a stop or a compaction: relay
-- Work in a repo: codebase-map, then ship-loop
+- Writing, fixing or changing code: ship-loop
+- Finding your way around a repo: codebase-map
 - Any screen, chart or animation: dashboard-polish
 - A shared tool, link or post, or "what's out there": scout
 - Installing someone else's skill, plugin or MCP server: skill-audit
